@@ -1,0 +1,5 @@
+method,overall_p95_ms,mean_ms,successful_requests,valid_observations,unique_measured_configurations,unique_attempted_configurations,trial_slots_used,failed_config_observations,llm_calls,tokens,failed,dropped,control_flow_completed,closed_loop_completed,p95_reduction_vs_default_pct
+Default,75.85928812623024,47.38637137413025,18000,0,1,1,0,0,0,0,0,0,,,0.0
+AgenticDB,52.02923193573952,35.492827305363285,18000,13,6,6,13,0,10,74039,0,0,True,True,31.413498306018095
+AgentTune,57.23313093185424,36.92526530308856,18000,18,11,11,18,0,33,52307,0,0,True,True,24.55356180430006
+ADMTune,59.72452238202095,36.700682289070556,18000,17,11,11,17,0,16,24213,0,0,True,True,21.269334504379945

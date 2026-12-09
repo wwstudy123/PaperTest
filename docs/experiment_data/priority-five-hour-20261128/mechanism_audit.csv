@@ -1,0 +1,6 @@
+method,ablation,source_revision,single_slice,gp_fit_events,gp_training_max_rows,cross_phase_training_row_appearances,a2_cross_phase_training_max_rows,prescreen_events,screened_candidate_appearances,eligible_candidate_appearances,committed_reflections,reflection_api_calls,agent_prompts_containing_reflection,premeasurement_predictions,empirical_interval_coverage
+ADMTune,full,a006c32e366283fe8c008f3911a1b8e69c15d3de,False,19,11,54,6,6,27,14,3,3,4,8,0.875
+ADMTune-no_history,no_history,a006c32e366283fe8c008f3911a1b8e69c15d3de,False,15,6,0,0,3,14,14,3,3,0,6,0.6666666666666666
+ADMTune-no_gp,no_gp,a006c32e366283fe8c008f3911a1b8e69c15d3de,False,0,0,0,0,0,0,0,3,3,4,0,
+ADMTune-single_slice,single_slice,a006c32e366283fe8c008f3911a1b8e69c15d3de,True,12,8,18,6,3,14,5,3,3,3,4,0.75
+ADMTune-no_reflection,no_reflection,a006c32e366283fe8c008f3911a1b8e69c15d3de,False,20,12,60,6,6,30,22,0,0,0,9,0.7777777777777778

@@ -1,0 +1,43 @@
+{
+  "seed": 44,
+  "independent_repetitions": 1,
+  "sources": {
+    "Default": {
+      "requests_sha256": "afb5dfbe7c7427f860732e0f6ef24d4b6423232fe8aeaab1779e3a666ff14131",
+      "schedule_hash": "0e19c93fa0cc6785747917dba916238fba652b79f9856450f2f5f321902b44de",
+      "actual_source": "/root/experiment-results/priority-five-hour-20261128/main_matrix/seed-44/Default",
+      "source_revision": "a006c32e366283fe8c008f3911a1b8e69c15d3de",
+      "hardware_id": null,
+      "adapter": null
+    },
+    "AgenticDB": {
+      "requests_sha256": "aa1c66ce30037f52e39a64d919a1336be60f153fe94b481f873285477d14dfcf",
+      "schedule_hash": "0e19c93fa0cc6785747917dba916238fba652b79f9856450f2f5f321902b44de",
+      "actual_source": "/root/experiment-results/priority-five-hour-20261128/main_matrix/seed-44/AgenticDB",
+      "source_revision": "a006c32e366283fe8c008f3911a1b8e69c15d3de",
+      "hardware_id": "autodl-container-77c34b852e-98bb92e3",
+      "adapter": null
+    },
+    "AgentTune": {
+      "requests_sha256": "e00b9a33dc34dc6d75503b55f77d6879ec00f80b8be2b113cdb378ff6f942075",
+      "schedule_hash": "0e19c93fa0cc6785747917dba916238fba652b79f9856450f2f5f321902b44de",
+      "actual_source": "/root/experiment-results/priority-five-hour-20261128/main_matrix/seed-44/AgentTune",
+      "source_revision": "a006c32e366283fe8c008f3911a1b8e69c15d3de",
+      "hardware_id": "autodl-container-77c34b852e-98bb92e3",
+      "adapter": null
+    },
+    "ADMTune": {
+      "requests_sha256": "babe9a87c53ccbeff76f14a7f7d995bdf4b81a93517d434544de28626b7f8dea",
+      "schedule_hash": "0e19c93fa0cc6785747917dba916238fba652b79f9856450f2f5f321902b44de",
+      "actual_source": "/root/experiment-results/priority-five-hour-20261128/main_matrix/seed-44/ADMTune",
+      "source_revision": "a006c32e366283fe8c008f3911a1b8e69c15d3de",
+      "hardware_id": "autodl-container-77c34b852e-98bb92e3",
+      "adapter": null
+    }
+  },
+  "all_requests_included": true,
+  "window_seconds": 20,
+  "attainment": "three complete 20s cohorts at <=.9*paired Default median window P95",
+  "latency_origin": "completed minus emitted; end-to-end including queue and transitions",
+  "note": "No literature estimates, smoothing or invented error bands"
+}

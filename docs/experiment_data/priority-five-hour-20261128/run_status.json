@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "deadline": "2026-11-28T13:20:00+08:00",
+  "seed": 44,
+  "started_at_utc": "2026-11-28T00:27:36.850259+00:00",
+  "source_revision": "a006c32e366283fe8c008f3911a1b8e69c15d3de",
+  "completed": [
+    {
+      "label": "Default",
+      "output": "/root/experiment-results/priority-five-hour-20261128/01-Default"
+    },
+    {
+      "label": "AgenticDB",
+      "output": "/root/experiment-results/priority-five-hour-20261128/02-AgenticDB"
+    },
+    {
+      "label": "AgentTune",
+      "output": "/root/experiment-results/priority-five-hour-20261128/03-AgentTune"
+    },
+    {
+      "label": "ADMTune",
+      "output": "/root/experiment-results/priority-five-hour-20261128/04-ADMTune"
+    },
+    {
+      "label": "ADMTune-no_history",
+      "output": "/root/experiment-results/priority-five-hour-20261128/05-ADMTune-no_history"
+    },
+    {
+      "label": "ADMTune-no_gp",
+      "output": "/root/experiment-results/priority-five-hour-20261128/06-ADMTune-no_gp"
+    },
+    {
+      "label": "ADMTune-single_slice",
+      "output": "/root/experiment-results/priority-five-hour-20261128/07-ADMTune-single_slice"
+    },
+    {
+      "label": "ADMTune-no_reflection",
+      "output": "/root/experiment-results/priority-five-hour-20261128/08-ADMTune-no_reflection"
+    }
+  ],
+  "planned": [
+    {
+      "method": "Default",
+      "ablation": "full"
+    },
+    {
+      "method": "AgenticDB",
+      "ablation": "full"
+    },
+    {
+      "method": "AgentTune",
+      "ablation": "full"
+    },
+    {
+      "method": "ADMTune",
+      "ablation": "full"
+    },
+    {
+      "method": "ADMTune",
+      "ablation": "no_history"
+    },
+    {
+      "method": "ADMTune",
+      "ablation": "no_gp"
+    },
+    {
+      "method": "ADMTune",
+      "ablation": "single_slice"
+    },
+    {
+      "method": "ADMTune",
+      "ablation": "no_reflection"
+    }
+  ],
+  "paid_runs_cap": 7,
+  "llm_calls_cap": 252,
+  "llm_tokens_cap": 700000,
+  "note": "caps, not intended consumption; no retries; one seed; no fabricated results",
+  "current": "ADMTune-no_reflection",
+  "current_output": "/root/experiment-results/priority-five-hour-20261128/08-ADMTune-no_reflection",
+  "space": [
+    {
+      "name": "innodb_buffer_pool_size",
+      "kind": "integer",
+      "default": 1073741824,
+      "lower": 536870912,
+      "upper": 4294967296,
+      "choices": [],
+      "special": [],
+      "step": 134217728,
+      "log_scale": true,
+      "restart_required": false,
+      "unit": "bytes",
+      "description": ""
+    },
+    {
+      "name": "innodb_io_capacity",
+      "kind": "integer",
+      "default": 200,
+      "lower": 100,
+      "upper": 2000,
+      "choices": [],
+      "special": [],
+      "step": 100,
+      "log_scale": false,
+      "restart_required": false,
+      "unit": null,
+      "description": ""
+    },
+    {
+      "name": "innodb_io_capacity_max",
+      "kind": "integer",
+      "default": 2000,
+      "lower": 2000,
+      "upper": 6000,
+      "choices": [],
+      "special": [],
+      "step": 500,
+      "log_scale": false,
+      "restart_required": false,
+      "unit": null,
+      "description": ""
+    },
+    {
+      "name": "sort_buffer_size",
+      "kind": "integer",
+      "default": 262144,
+      "lower": 262144,
+      "upper": 8388608,
+      "choices": [],
+      "special": [],
+      "step": 262144,
+      "log_scale": true,
+      "restart_required": false,
+      "unit": "bytes",
+      "description": ""
+    }
+  ],
+  "finished_at_utc": "2026-11-28T05:03:26.337658+00:00"
+}
