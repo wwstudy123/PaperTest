@@ -24,10 +24,12 @@ class PhaseBudgetLLM(BaselineLLM):
 
     def complete(self, *args, **kwargs):
         seconds = self.available()
-        if seconds < 1:
-            raise BudgetExhausted("Phase API time exhausted, final measurement retained")
+        # Do not send a request with a single-digit read timeout: it creates
+        # an avoidable provider failure and consumes a real tuning slot.
+        if seconds < 30:
+            raise BudgetExhausted("Not enough phase time for a bounded LLM request")
         original = self.client.timeout_s
-        self.client.timeout_s = max(1, min(original, int(seconds)))
+        self.client.timeout_s = max(30, min(original, int(seconds)))
         try:
             return super().complete(*args, **kwargs)
         finally:
