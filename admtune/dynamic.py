@@ -229,7 +229,8 @@ class DynamicSession:
                 ledger=ledger, policy=Policy(max_batches=1, max_replans=0, tolerated_drop=.2,
                     final_repeats=1, fixed_noise_log_std=self.fixed_noise_log_std,
                     cross_phase_memory=self.ablation != "no_history",
-                    surrogate_gate=self.ablation != "no_gp"), seed=self.seed,
+                    surrogate_gate=self.ablation != "no_gp",
+                    safe_exploration=self.ablation == "safe_exploration"), seed=self.seed,
                 snapshot_dir=self.output / 'gp_models',
             )
             if self.method == "ADMTune":
@@ -442,7 +443,8 @@ def main():
     parser.add_argument('--fixed-noise-log-std', type=float, default=0.0)
     parser.add_argument('--method', choices=["ADMTune", "AgenticDB", "AgentTune", "OnlineTune"], default="ADMTune")
     parser.add_argument('--onlinetune-source', type=Path)
-    parser.add_argument('--ablation', choices=["full", "single_slice", "no_history", "no_gp", "no_reflection"],
+    parser.add_argument('--ablation', choices=["full", "single_slice", "no_history", "no_gp", "no_reflection",
+                                               "safe_exploration"],
                         default="full")
     parser.add_argument('--formal', action='store_true', help='冻结协议矩阵：共同上限36次API/120000token')
     parser.add_argument('--max-output-tokens', type=int, default=1024)

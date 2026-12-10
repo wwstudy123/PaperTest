@@ -35,6 +35,8 @@ class Policy:
     residual_threshold: float = 3
     final_repeats: int = 3
     fixed_noise_log_std: float = 0.0
+    safe_exploration: bool = False
+    safe_exploration_per_phase: int = 1
 
     def __post_init__(self):
         if (
@@ -42,6 +44,7 @@ class Policy:
             or self.bootstrap < 2 or min(self.max_batches, self.max_training, self.final_repeats) < 1
             or self.max_replans < 0 or self.history_distance <= 0
             or not math.isfinite(self.fixed_noise_log_std) or self.fixed_noise_log_std < 0
+            or self.safe_exploration_per_phase < 0
         ):
             raise ValueError("Invalid tuning policy")
 
@@ -65,6 +68,7 @@ class Controller:
         self.active = False
         self.seen: set[tuple[str, str]] = set()
         self.replans = self.no_gain = 0
+        self.safe_exploration_used = 0
         self.snapshot_dir = snapshot_dir
         self.gp = GaussianProcess(
             kernel=policy.kernel, config_dimensions=len(space.encode(self.current)), seed=seed,
@@ -138,6 +142,7 @@ class Controller:
         self.best_config = dict(self.current)
         self.gp.fitted = False
         self.replans = self.no_gain = 0
+        self.safe_exploration_used = 0
         baseline = self.trial(self.current, context, kind="baseline")
         if not baseline.trainable or not baseline.constraints_ok:
             self.active = False
@@ -281,8 +286,29 @@ class Controller:
                             for c, p in zip(candidates[:4], predictions[:4])
                         ],
                     }
-                    continue
-                index = max(eligible, key=lambda i: predictions[i].upper(self.policy.beta))
+                    safe = [
+                        i for i, p in enumerate(predictions)
+                        if p.lower(self.policy.beta) >= floor
+                    ]
+                    if (
+                        self.policy.safe_exploration
+                        and self.safe_exploration_used < self.policy.safe_exploration_per_phase
+                        and safe
+                    ):
+                        index = max(safe, key=lambda i: predictions[i].upper(self.policy.beta))
+                        self.safe_exploration_used += 1
+                        self.store.event("safe_exploration", {
+                            "phase_id": self.phase_id,
+                            "selected_index": index,
+                            "candidate_ids": [c.key for c in candidates],
+                            "safe_indices": safe,
+                            "reason": "No candidate met improvement gate; selected safest high-UCB candidate",
+                            "budget_per_phase": self.policy.safe_exploration_per_phase,
+                        })
+                    else:
+                        continue
+                else:
+                    index = max(eligible, key=lambda i: predictions[i].upper(self.policy.beta))
             else:
                 index = 0  # Explicit non-GP ablation, not a disguised AgentTune baseline.
             prediction = predictions[index] if predictions else None
