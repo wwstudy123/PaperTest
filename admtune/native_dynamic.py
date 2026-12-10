@@ -47,8 +47,8 @@ class NativeDynamicController(Controller):
         self.phase_context = None
 
     def begin_phase(self, phase_id, context):
-        is_dynamic = self.method == "Dynamic-AgenticDB"
-        is_agenticdb = self.method in {"AgenticDB", "Dynamic-AgenticDB"}
+        is_dynamic = self.method in {"Dynamic-AgenticDB", "ADMTune-DynamicCache"}
+        is_agenticdb = self.method in {"AgenticDB", "Dynamic-AgenticDB", "ADMTune-DynamicCache"}
         if is_dynamic and self.strategy is not None and self.phase_context is not None:
             record = getattr(self.strategy, "best_record", None)
             if record and record.get("config"):

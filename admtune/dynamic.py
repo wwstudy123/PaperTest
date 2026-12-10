@@ -441,7 +441,7 @@ def main():
     parser.add_argument('--range-rows', type=int, default=0)
     parser.add_argument('--top-k', type=int, default=0)
     parser.add_argument('--fixed-noise-log-std', type=float, default=0.0)
-    parser.add_argument('--method', choices=["ADMTune", "AgenticDB", "Dynamic-AgenticDB",
+    parser.add_argument('--method', choices=["ADMTune", "ADMTune-DynamicCache", "AgenticDB", "Dynamic-AgenticDB",
                                              "AgentTune", "OnlineTune"], default="ADMTune")
     parser.add_argument('--onlinetune-source', type=Path)
     parser.add_argument('--ablation', choices=["full", "single_slice", "no_history", "no_gp", "no_reflection",
