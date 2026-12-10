@@ -30,7 +30,7 @@ POLICY = {"version": "dynamic_matrix_v1", "phase_seconds": 600, "phases": ["A", 
 
 
 def method_order(seed, methods):
-    base = ["Default", "AgenticDB", "AgentTune", "ADMTune"]
+    base = ["Default", "AgenticDB", "Dynamic-AgenticDB", "AgentTune", "ADMTune"]
     offset = (seed-42) % len(base)
     return [m for m in base[offset:]+base[:offset] if m in methods]
 
@@ -39,7 +39,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--seeds", nargs="+", type=int, default=[43])
-    p.add_argument("--methods", nargs="+", choices=["Default","AgenticDB","AgentTune","ADMTune"],
+    p.add_argument("--methods", nargs="+", choices=["Default","AgenticDB","Dynamic-AgenticDB","AgentTune","ADMTune"],
                    default=["Default","AgenticDB","AgentTune","ADMTune"])
     p.add_argument("--ablation", choices=["full","single_slice","no_history","no_gp","no_reflection",
                                            "safe_exploration"], default="full")

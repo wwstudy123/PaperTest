@@ -41,12 +41,41 @@ class NativeDynamicController(Controller):
         super().__init__(**kwargs)
         self.method, self.native_llm, self.workload = method, llm, workload
         self.strategy = None
+        self.phase_cache = []
+        self.phase_context = None
 
     def begin_phase(self, phase_id, context):
-        prior_rounds = list(self.strategy.rounds) if self.method == "AgenticDB" and self.strategy else []
+        is_dynamic = self.method == "Dynamic-AgenticDB"
+        is_agenticdb = self.method in {"AgenticDB", "Dynamic-AgenticDB"}
+        if is_dynamic and self.strategy is not None and self.phase_context is not None:
+            record = getattr(self.strategy, "best_record", None)
+            if record and record.get("config"):
+                self.phase_cache.append({
+                    "context": list(self.phase_context), "config": dict(record["config"]),
+                    "value": record.get("value"), "phase_id": self.phase_id,
+                })
+        prior_rounds = list(self.strategy.rounds) if is_agenticdb and self.strategy else []
         self.phase_id, self.last_context, self.active = phase_id, list(context), False
+        self.phase_context = list(context)
         self.baseline = self.best_value = None
-        self.best_config = dict(self.current)
+        start_config = dict(self.current)
+        if is_dynamic and self.phase_cache:
+            def distance(item):
+                return sum((float(a) - float(b)) ** 2
+                           for a, b in zip(item["context"], context)) ** .5
+            nearest = min(self.phase_cache, key=distance)
+            if distance(nearest) <= 0.25:
+                start_config = dict(nearest["config"])
+                self.store.event("phase_cache_hit", {
+                    "phase_id": phase_id, "source_phase": nearest["phase_id"],
+                    "distance": distance(nearest), "configuration": start_config,
+                })
+            else:
+                self.store.event("phase_cache_miss", {
+                    "phase_id": phase_id, "nearest_distance": distance(nearest),
+                })
+        self.current = dict(start_config)
+        self.best_config = dict(start_config)
         r = self.trial(self.current, context, kind="baseline")
         if not (r.trainable and r.constraints_ok):
             self.store.event("stage_stopped", {"reason": "Invalid native baseline", "phase_id": phase_id})
@@ -54,10 +83,10 @@ class NativeDynamicController(Controller):
         self.baseline = self.best_value = r.value
         # 输入仅取当前观察到的SQL特征和已执行记录，不提供未来A/B标签。
         workload = {**self.workload, "observed": self.diagnostics(), "objective": GOAL}
-        cls = AgenticDBStrategy if self.method == "AgenticDB" else AgentTuneStrategy
+        cls = AgenticDBStrategy if is_agenticdb else AgentTuneStrategy
         self.strategy = cls(self.space, self.native_llm, workload, self.store.event, objective_text=GOAL)
         transformed = native_record(r)
-        if self.method == "AgenticDB":
+        if is_agenticdb:
             self.strategy.rounds = prior_rounds
             self.strategy.current_workload_phase = phase_id
             self.strategy.physical_execution = ("Continuous external stream; last accepted config remains active "
