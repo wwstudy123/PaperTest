@@ -41,7 +41,8 @@ def main():
     p.add_argument("--seeds", nargs="+", type=int, default=[43])
     p.add_argument("--methods", nargs="+", choices=["Default","AgenticDB","AgentTune","ADMTune"],
                    default=["Default","AgenticDB","AgentTune","ADMTune"])
-    p.add_argument("--ablation", choices=["full","single_slice","no_history","no_gp","no_reflection"], default="full")
+    p.add_argument("--ablation", choices=["full","single_slice","no_history","no_gp","no_reflection",
+                                           "safe_exploration"], default="full")
     p.add_argument("--dedicated-instance", action="store_true")
     p.add_argument("--allow-paid-llm", action="store_true")
     a = p.parse_args()
